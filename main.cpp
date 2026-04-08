@@ -11,32 +11,43 @@ static std::vector<std::function<bool()>> tests;
 bool test1()
 {
   //пример какого-то теста
-  return 42 == (41 + 1); //passed
+  return body_contains();
 }
 
 //тест 2
 bool test2()
 {
   //пример какого-то теста
-  return 42 != (41 + 1); //failed
+  return contains();
 }
 
 //тест 3
 bool test3()
 {
-  Candle candle{ 0.0, 3.0, 3.0, 3.0 };
-
-  //пример какого-то теста
-  return candle.high == 3.0;
+  return full_size();
 }
+bool test4()
+{
+  return body_size();
+}
+bool test5()
+{
+  return is_red();
+}
+bool test6()
+{
+  return is_green();
+}
+
 
 void initTests()
 {
   tests.push_back(test1);
   tests.push_back(test2);
   tests.push_back(test3);
-  //tests.push_back(test4);
-  //tests.push_back(test5);
+  tests.push_back(test4);
+  tests.push_back(test5);
+  tests.push_back(test6);
 }
 
 int launchTests()
@@ -47,7 +58,7 @@ int launchTests()
   for (const auto& test : tests)
   {
     std::cout << "test #" << (total + 1);
-    if (test())
+    if (test() == 0)
     {
       passed += 1;
       std::cout << " passed\n";
