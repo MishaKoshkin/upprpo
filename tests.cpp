@@ -13,7 +13,7 @@ TEST(CandleTest, BodyContains)
     EXPECT_TRUE(green.body_contains(50));
 
     EXPECT_FALSE(red.body_contains(35));    // цена выше тела красной свечи
-    EXPECT_FALSE(red.body_contains(25));    // цена ниже тела
+    EXPECT_FALSE(red.body_contains(15));    // цена ниже тела
 }
 
 

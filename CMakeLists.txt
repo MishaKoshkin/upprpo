@@ -6,7 +6,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 # Правильный путь — корень репозитория googletest
-add_subdirectory("C:/gtests/googletest" "${CMAKE_BINARY_DIR}/googletest-build")
+add_subdirectory("C:/gtest/googletest" "${CMAKE_BINARY_DIR}/googletest-build")
 
 # Для MinGW UCRT
 set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
