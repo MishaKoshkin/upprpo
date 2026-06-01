@@ -1,0 +1,9 @@
+.git
+build/
+*.o
+*.obj
+*.exe
+*.out
+.DS_Store
+*.tmp
+*.swp

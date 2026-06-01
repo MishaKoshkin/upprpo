@@ -1,0 +1,13 @@
+FROM nginx:latest
+
+# Устанавливаем Docker CLI, чтобы скрипт мог выполнять `docker logs` и `docker wait`
+RUN apt-get update && \
+    apt-get install -y docker.io && \
+    rm -rf /var/lib/apt/lists/*
+
+COPY entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+
+EXPOSE 80
+
+ENTRYPOINT ["/entrypoint.sh"]

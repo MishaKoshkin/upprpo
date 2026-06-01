@@ -1,0 +1,22 @@
+version: '3'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.app
+    container_name: app   # фиксированное имя для доступа из web
+    # при необходимости можно ограничить ресурсы
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    ports:
+      - "80:80"
+    depends_on:
+      - app
+    volumes:
+      # Монтируем Docker socket, чтобы web мог управлять контейнером app
+      - /var/run/docker.sock:/var/run/docker.sock
+    container_name: web

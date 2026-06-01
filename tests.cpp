@@ -74,3 +74,8 @@ TEST(CandleTest, IsGreen)
     EXPECT_TRUE(green.is_green());
     EXPECT_FALSE(red.is_green());
 }
+
+int main(int argc, char **argv) {
+    ::testing::InitGoogleTest(&argc, argv);
+    return RUN_ALL_TESTS();
+}
